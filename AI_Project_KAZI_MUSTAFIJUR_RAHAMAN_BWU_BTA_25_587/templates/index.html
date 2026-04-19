@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Student Predictor</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .container {
+            width: 350px;
+            margin: 80px auto;
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f0f0f0;
+        }
+
+        .good { color: green; }
+        .avg { color: orange; }
+        .bad { color: red; }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🤖 AI Student Predictor</h1>
+
+<div class="container">
+    <form method="POST">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="number" name="study" placeholder="Study Hours" required>
+        <input type="number" name="attendance" placeholder="Attendance %" required>
+        <button type="submit">Predict & Save</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><b>Result:</b> {{ result }}</p>
+        <p><b>Grade:</b> {{ grade }}</p>
+        <p><b>Suggestion:</b> {{ suggestion }}</p>
+    </div>
+    {% endif %}
+
+    <a href="/students">📊 View Student Data</a>
+</div>
+
+</body>
+</html>
